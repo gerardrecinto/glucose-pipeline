@@ -4,7 +4,7 @@ A small Java service for glucose sensor data: ingest readings, reject and count 
 
 Docs and design decisions: https://gerardrecinto.github.io/glucose-pipeline-lab/
 
-All data is synthetic. This is a portfolio project, not a medical device, and it makes no FDA, ISO or HIPAA claim.
+All data is synthetic. This is not a medical device, and it makes no FDA, ISO or HIPAA claim.
 
 ## Run it
 
