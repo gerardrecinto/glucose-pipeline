@@ -1,8 +1,8 @@
-# glucose-pipeline-lab
+# glucose-pipeline
+
+**Live site:** https://gerardrecinto.github.io/glucose-pipeline/
 
 A small Java service for glucose sensor data: ingest readings, reject and count bad rows, store them idempotently, compute the standard CGM report metrics, and serve them over a REST API with an insight layer that can only say what the numbers show.
-
-Docs and design decisions: https://gerardrecinto.github.io/glucose-pipeline-lab/
 
 All data is synthetic.
 
@@ -11,7 +11,7 @@ All data is synthetic.
 Needs JDK 17+ and Maven. About 2 minutes.
 
 ```bash
-git clone https://github.com/gerardrecinto/glucose-pipeline-lab.git && cd glucose-pipeline-lab
+git clone https://github.com/gerardrecinto/glucose-pipeline.git && cd glucose-pipeline
 mvn -B verify                     # 13 tests, builds target/glucose-pipeline.jar
 java -jar target/glucose-pipeline.jar --demo
 curl -s localhost:8080/v1/subjects/subject-002/summary
@@ -30,6 +30,19 @@ curl -s localhost:8080/v1/subjects/subject-002/summary
 | `GET /healthz`, `GET /metrics` | Liveness and Prometheus counters. |
 
 Set `API_TOKEN` to require `Authorization: Bearer <token>` on `/v1/*`.
+
+## Spring Boot version
+
+Same routes, same core classes, same token and metrics behavior, served by Spring Boot 3 (`spring-api/`). Needs JDK 17+ and Maven.
+
+```bash
+cd spring-api
+mvn -B verify                     # 6 MockMvc tests, builds target/glucose-pipeline-spring.jar
+java -jar target/glucose-pipeline-spring.jar --glucose.demo=true --server.port=8080
+curl -s localhost:8080/v1/subjects/subject-002/summary
+```
+
+Options: `--glucose.data-dir=DIR` keeps the JSONL log, `API_TOKEN` requires a bearer token on `/v1/*`. The module compiles the core sources from `../src/main/java`, so the two servers cannot drift apart.
 
 ## How it works
 

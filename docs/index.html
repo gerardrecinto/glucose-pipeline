@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>glucose-pipeline-lab</title>
+<title>glucose-pipeline</title>
 <meta name="description" content="A Java service that ingests glucose sensor readings, rejects and counts bad rows, computes the standard CGM metrics and serves them over REST, with an insight layer that can only cite the numbers. Synthetic data.">
 <style>
 :root{--bg:#fbfbf9;--fg:#16181d;--mute:#5b6270;--line:#e3e5e8;--card:#fff;--accent:#0f766e;--bad:#b42318;--code:#f1f3f4}
@@ -63,10 +63,10 @@ html.pl header,html.pl nav{backdrop-filter:blur(12px);-webkit-backdrop-filter:bl
 </head>
 <body>
 <main>
-<p><span class="pill">Java 17</span><span class="pill">REST</span><span class="pill">13 tests</span><span class="pill">synthetic data</span></p>
-<h1>glucose-pipeline-lab</h1>
+<p><span class="pill">Java 17</span><span class="pill">REST</span><span class="pill">Spring Boot 3</span><span class="pill">19 tests</span><span class="pill">synthetic data</span></p>
+<h1>glucose-pipeline</h1>
 <p class="lede">Ingest glucose sensor readings, reject and count the bad ones, store them so a retry is safe, compute the standard CGM report metrics, and serve them over a REST API. The insight layer can say what the numbers show against the consensus targets, and nothing else.</p>
-<p><a href="https://github.com/gerardrecinto/glucose-pipeline-lab">Source on GitHub</a></p>
+<p><a href="https://github.com/gerardrecinto/glucose-pipeline">Source on GitHub</a></p>
 <div class="note">Synthetic data.</div>
 
 <h2>How data moves</h2>
@@ -104,6 +104,7 @@ insights:
 <div class="card"><h3>Bad data is visible</h3><p>Out-of-range, future, missing and zero timestamps are rejected with a reason, returned to the sender and counted by reason.</p></div>
 <div class="card"><h3>Grounded insights</h3><p>An insight is kept only if its evidence matches the summary field and its text has no dosing or treatment words. A future model plugs in behind the same guard.</p></div>
 <div class="card"><h3>Data lifecycle</h3><p>The log replays on start, and a purge drops readings older than a cutoff and rewrites the log.</p></div>
+<div class="card"><h3>Spring Boot build</h3><p>The same API also runs on Spring Boot 3 from <code>spring-api/</code>. It compiles the core sources directly, with 6 MockMvc tests on routes, token, idempotent retry and metrics.</p></div>
 <div class="card"><h3>Observable</h3><p>Prometheus counters for accepted, duplicate and rejected rows by reason, and request count and time per route.</p></div>
 <div class="card"><h3>Tested over a socket</h3><p>13 tests, including ingest to summary over a real HTTP server, token checks and an oversized batch. CI also boots the jar and queries it.</p></div>
 </div>
